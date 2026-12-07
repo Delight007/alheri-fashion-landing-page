@@ -1,0 +1,7 @@
+﻿.mask {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.divider {
+  transform-origin: left center;
+}

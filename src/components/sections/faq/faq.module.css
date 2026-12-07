@@ -1,0 +1,11 @@
+﻿.answer {
+  overflow: hidden;
+}
+
+.answer[data-open="false"] {
+  height: 0;
+}
+
+[aria-expanded="true"] .stroke {
+  transform: scaleY(0);
+}

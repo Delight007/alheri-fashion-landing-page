@@ -1,0 +1,21 @@
+.media {
+  object-position: var(--media-narrow);
+}
+
+.overlay {
+  background:
+    linear-gradient(0deg, rgb(0 0 0 / 63%), transparent 84%),
+    linear-gradient(90deg, rgb(0 0 0 / 18%), transparent 70%);
+}
+
+@media (min-width: 640px) {
+  .media {
+    object-position: var(--media-wide);
+  }
+
+  .overlay {
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 16%), transparent 68%),
+      linear-gradient(0deg, rgb(0 0 0 / 12%), transparent 34%);
+  }
+}

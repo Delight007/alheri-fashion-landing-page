@@ -1,0 +1,44 @@
+﻿.stage {
+  --gutter: clamp(16px, 5.42vw, 104px);
+  --vertical-gutter: clamp(24px, 3.33vw, 64px);
+  --final-width: min(1712px, calc(100% - 2 * var(--gutter)));
+  --final-height: min(850px, calc((100vw - 2 * var(--gutter)) / 2.014), calc(100svh - 2 * var(--vertical-gutter)));
+  --initial-width: min(650px, 50vw);
+  --initial-height: min(430px, 33.1vw, calc(100svh - 2 * var(--vertical-gutter)));
+  height: min(100svh, calc(var(--final-height) + 2 * var(--vertical-gutter)));
+}
+
+.stage[data-campaign-motion] {
+  /* Leave room for ScrollTrigger to release when this is the last section. */
+  height: calc(100svh + 4px);
+}
+
+.frame {
+  width: calc(var(--initial-width) + (var(--final-width) - var(--initial-width)) * var(--campaign-progress, 1));
+  height: calc(var(--initial-height) + (var(--final-height) - var(--initial-height)) * var(--campaign-progress, 1));
+  contain: layout paint;
+}
+
+.media {
+  transform-origin: 50% 29%;
+}
+
+.overlay {
+  background:
+    linear-gradient(0deg, rgb(0 0 0 / 60%), transparent 54%),
+    linear-gradient(180deg, rgb(0 0 0 / 20%), transparent 30%);
+}
+
+@media (max-width: 639px) {
+  .stage {
+    --final-height: min(520px, max(300px, 110vw), calc(100svh - 48px));
+    --initial-width: 66vw;
+    --initial-height: min(44vw, 43svh);
+  }
+}
+
+@media (max-height: 420px) and (orientation: landscape) {
+  .stage {
+    --vertical-gutter: 12px;
+  }
+}
