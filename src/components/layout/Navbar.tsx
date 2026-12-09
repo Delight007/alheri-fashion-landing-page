@@ -7,7 +7,7 @@ import { NavigationLinks } from "./NavigationLinks";
 
 export function Navbar() {
   return (
-    <div className="relative z-20 bg-white text-black">
+    <header className="sticky top-0 z-20 bg-white text-black">
       <div className="px-[clamp(1rem,2.08vw,2.5rem)]">
         <div className="mx-auto flex min-h-[4.75rem] max-w-[1920px] items-center justify-between gap-3 md:grid md:min-h-[clamp(4.75rem,7vw,6.5rem)] md:grid-cols-[1fr_auto_1fr]">
           <Link href="/#top" aria-label="Alheri Fashion home" data-header-reveal className="w-fit focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy">
@@ -24,6 +24,6 @@ export function Navbar() {
           </div>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

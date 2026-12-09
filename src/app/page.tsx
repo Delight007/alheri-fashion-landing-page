@@ -1,4 +1,5 @@
 ﻿import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
+import { BrandSplash } from "@/components/layout/BrandSplash";
 import { LandingEntrance } from "@/components/layout/LandingEntrance";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/footer/Footer";
@@ -17,27 +18,30 @@ import { BrandStory } from "@/components/sections/story/BrandStory";
 
 export default function Home() {
   return (
-    <StoreComingSoonProvider>
-      <LandingEntrance>
-        <header>
-          <AnnouncementBar />
-          <Navbar />
-        </header>
-        <main>
-          <Hero />
-          <FeaturedIntroduction />
-          <FashionCollections />
-          <BrandApproach />
-          <BrandAtAGlance />
-          <VideoCampaign />
-          <WebsiteExperience />
-          <BrandStory />
-          <FAQ />
-          <ClosingCTA />
-          <Newsletter />
-        </main>
-        <Footer />
-      </LandingEntrance>
-    </StoreComingSoonProvider>
+    <>
+      <BrandSplash />
+      <StoreComingSoonProvider>
+        <LandingEntrance>
+          <>
+            <AnnouncementBar />
+            <Navbar />
+          </>
+          <main>
+            <Hero />
+            <FeaturedIntroduction />
+            <FashionCollections />
+            <BrandApproach />
+            <BrandAtAGlance />
+            <VideoCampaign />
+            <WebsiteExperience />
+            <BrandStory />
+            <FAQ />
+            <ClosingCTA />
+            <Newsletter />
+          </main>
+          <Footer />
+        </LandingEntrance>
+      </StoreComingSoonProvider>
+    </>
   );
 }

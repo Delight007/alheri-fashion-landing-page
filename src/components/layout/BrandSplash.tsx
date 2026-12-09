@@ -3,14 +3,25 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+const SPLASH_SESSION_KEY = "alheri-brand-splash-shown";
+
 export function BrandSplash() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (window.sessionStorage.getItem(SPLASH_SESSION_KEY)) return;
+
+    window.sessionStorage.setItem(SPLASH_SESSION_KEY, "true");
+    window.setTimeout(() => setVisible(true), 0);
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timeout = window.setTimeout(() => setVisible(false), reducedMotion ? 350 : 1550);
     return () => window.clearTimeout(timeout);
-  }, []);
+  }, [visible]);
 
   if (!visible) return null;
 

@@ -13,10 +13,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <header>
-        <AnnouncementBar />
-        <Navbar />
-      </header>
+      <AnnouncementBar />
+      <Navbar />
       <main>
         <ContactSection />
         <Newsletter />
