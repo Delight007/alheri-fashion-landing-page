@@ -107,8 +107,13 @@ export async function POST(request: Request) {
       console.error("Contact email was not accepted by the mail server.");
       return jsonResponse({ error: "We couldn’t deliver your message. Please try again later." }, 502);
     }
-  } catch {
-    console.error("Contact email delivery failed.");
+  } catch (error) {
+    const details = isRecord(error) ? error : {};
+    console.error("Contact email delivery failed.", {
+      code: typeof details.code === "string" ? details.code : "UNKNOWN",
+      command: typeof details.command === "string" ? details.command : undefined,
+      responseCode: typeof details.responseCode === "number" ? details.responseCode : undefined,
+    });
     return jsonResponse({ error: "We couldn’t deliver your message. Please try again later." }, 502);
   }
 

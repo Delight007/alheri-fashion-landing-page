@@ -12,7 +12,7 @@ export function useContactForm() {
   const [values, setValues] = useState(emptyValues);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState("");
-  const [pending, setPending] = useState(false);
+  const [view, setView] = useState<"form" | "pending" | "success">("form");
 
   function field(key: ContactField) {
     return {
@@ -29,7 +29,7 @@ export function useContactForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending) return;
+    if (view === "pending") return;
 
     const found = validateContact(values);
     setErrors(found);
@@ -40,8 +40,8 @@ export function useContactForm() {
       return;
     }
 
-    setPending(true);
-    setStatus(contactCopy.pending);
+    setStatus("");
+    setView("pending");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -54,20 +54,28 @@ export function useContactForm() {
           ? result.error
           : contactCopy.failure;
         setStatus(message);
+        setView("form");
         return;
       }
 
       if (typeof result !== "object" || result === null || !("success" in result) || result.success !== true) {
         setStatus(contactCopy.failure);
+        setView("form");
         return;
       }
 
-      setStatus(contactCopy.success);
+      setView("success");
     } catch {
       setStatus(contactCopy.failure);
-    } finally {
-      setPending(false);
+      setView("form");
     }
+  }
+
+  function sendAnother() {
+    setValues(emptyValues);
+    setErrors({});
+    setStatus("");
+    setView("form");
   }
 
   return {
@@ -75,6 +83,8 @@ export function useContactForm() {
     field,
     submit,
     status,
-    pending,
+    view,
+    firstName: values.firstName,
+    sendAnother,
   };
 }

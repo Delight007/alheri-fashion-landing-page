@@ -27,7 +27,10 @@ export const contactCopy = {
   intro: "Have a question about Alheri Fashion? Choose how you’d like to get in touch.",
   formHeading: "TELL US HOW WE CAN HELP",
   privacy: "We’ll use your details to respond to this enquiry. Please don’t include sensitive information.",
-  pending: "Sending your message...",
+  pending: "Your enquiry is on its way to the Alheri team.",
+  pendingHeading: "SENDING YOUR MESSAGE",
+  successHeading: "MESSAGE SENT",
   success: "Your message has been sent to Alheri Fashion.",
+  sendAnother: "SEND ANOTHER MESSAGE",
   failure: "We couldn’t send your message. Please try again later.",
 };
